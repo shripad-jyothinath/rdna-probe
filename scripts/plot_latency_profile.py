@@ -134,13 +134,12 @@ def plot_eviction_and_bypass_curves(eviction_csv: str, output_path: str):
     ax2.set_title('Access Latency Across AMD RDNA Bypass Strategies\n(Overcoming Infinity Cache)', 
                   fontsize=12, fontweight='bold')
     ax2.grid(axis='y', linestyle=":", alpha=0.6)
-    ax2.set_ylim(0, 185)
+    ax2.set_ylim(0, 210)
 
-    # Add explanatory annotation
-    ax2.text(0.5, 0.88, 'Forces GDDR6 Row Access\n(Rowhammer Vulnerable)', 
-             horizontalalignment='center', verticalalignment='center', 
-             transform=ax2.transAxes, fontsize=10, color='#b06000',
-             bbox=dict(boxstyle='round,pad=0.5', facecolor='#fff0d4', edgecolor='#e37400'))
+    # Explanatory annotation cleanly positioned above direct DRAM bars (indices 2 and 3)
+    ax2.text(2.5, 188, '⚡ Forces GDDR6 Row Access\n(Rowhammer Vulnerable)', 
+             ha='center', va='center', fontsize=9.5, fontweight='bold', color='#b06000',
+             bbox=dict(boxstyle='round,pad=0.5', facecolor='#fff0d4', edgecolor='#e37400', linewidth=1.2))
 
     plt.tight_layout()
     plt.savefig(output_path)
